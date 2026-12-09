@@ -2,10 +2,12 @@
 
 Review a Dart file for widget composition, rebuilds, resource ownership, layout, spacing and accessibility. Compact-layout warnings include a device scenario. Color contrast is calculated locally for foreground and background colors the review can resolve.
 
+**[Download the VSIX · v0.6.0](https://github.com/livdroid/vscode-flutter-widget-review/releases/download/v0.6.0/flutter-ui-codex-0.6.0.vsix)**
+
 ## Quick start
 
 1. Install VS Code 1.85+ and sign in to Codex CLI or Claude Code on the machine hosting the workspace.
-2. Clone this repository and run `npm run package` (Python 3 required). In VS Code, choose **Extensions: Install from VSIX…** and select the generated file.
+2. Download the VSIX above. In VS Code, run **Extensions: Install from VSIX…** and select the downloaded file.
 3. Open a trusted workspace. In the review view, use **Select review provider** to choose Codex or Claude Code.
 
 Open a Dart file and run **Review Flutter widgets in this file**. Click a finding to highlight its lines, use **Ask a question** to discuss it or **Apply suggested fix** to edit the passage. The selected CLI receives the current buffer, including unsaved edits. Performance hypotheses include a scenario to measure in the [Flutter DevTools Performance view](https://docs.flutter.dev/tools/devtools/performance). Reports stay in memory until you quit VS Code. Each new report displays the provider and the model it reported.
@@ -42,4 +44,4 @@ Across three initial Codex reviews of the same 100-line example file, the mean w
 
 ## Development
 
-Press **F5** to launch the extension in a development window. Run `npm test` with Node.js 18+ to run its tests.
+To build the VSIX from source, run `npm run package` (Python 3 required). Press **F5** to launch the extension in a development window. Run `npm test` with Node.js 18+ to run its tests.
