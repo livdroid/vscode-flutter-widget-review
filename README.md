@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="icon.png" alt="" width="80" height="80">
+</p>
+
 # Flutter Widget Review
 
 Review a Dart file for widget composition, rebuilds, resource ownership, layout, spacing and accessibility. Compact-layout warnings include a device scenario. Color contrast is calculated locally for foreground and background colors the review can resolve.
