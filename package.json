@@ -1,8 +1,8 @@
 {
   "name": "flutter-ui-codex",
-  "displayName": "Widgets Flutter avec Codex",
-  "description": "Qualité des widgets Flutter, cycle de vie, idiomes Dart et pistes de performance à profiler.",
-  "version": "0.4.1",
+  "displayName": "Flutter Widget Review with Codex",
+  "description": "Review Flutter widget design, lifecycle, Dart idioms and performance opportunities.",
+  "version": "0.5.0",
   "publisher": "solid-local",
   "engines": {
     "vscode": "^1.85.0"
@@ -29,16 +29,16 @@
         {
           "type": "webview",
           "id": "flutterUiCodex.results",
-          "name": "Widgets Flutter avec Codex",
-          "contextualTitle": "Widgets Flutter"
+          "name": "Flutter Widget Review with Codex",
+          "contextualTitle": "Flutter Widgets"
         }
       ]
     },
     "commands": [
       {
         "command": "flutterUiCodex.analyze",
-        "title": "Analyser les widgets du fichier",
-        "category": "Widgets Flutter avec Codex",
+        "title": "Review Flutter widgets in this file",
+        "category": "Flutter Widget Review with Codex",
         "icon": "$(refresh)"
       }
     ],
@@ -59,13 +59,13 @@
       ]
     },
     "configuration": {
-      "title": "Widgets Flutter avec Codex",
+      "title": "Flutter Widget Review with Codex",
       "properties": {
         "flutterUiCodex.executable": {
           "type": "string",
           "default": "codex",
           "scope": "machine",
-          "description": "Commande Codex dans le PATH ou chemin absolu de l’exécutable (codex.exe sous Windows)."
+          "description": "Codex command on PATH or the absolute path to the executable (codex.exe on Windows)."
         }
       }
     }
