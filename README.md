@@ -2,7 +2,7 @@
 
 Review a Dart file for widget composition, rebuilds, resource ownership, layout, spacing and accessibility. Compact-layout warnings include a device scenario. Color contrast is calculated locally for foreground and background colors the review can resolve.
 
-**[Download the VSIX · v0.6.0](https://github.com/livdroid/vscode-flutter-widget-review/releases/download/v0.6.0/flutter-ui-codex-0.6.0.vsix)**
+**[Download the latest VSIX](https://github.com/livdroid/vscode-flutter-widget-review/releases/latest/download/flutter-ui-codex.vsix)**
 
 ## Quick start
 
@@ -45,3 +45,5 @@ Across three initial Codex reviews of the same 100-line example file, the mean w
 ## Development
 
 To build the VSIX from source, run `npm run package` (Python 3 required). Press **F5** to launch the extension in a development window. Run `npm test` with Node.js 18+ to run its tests.
+
+Every push to the `release` branch runs the tests and publishes the same VSIX to GitHub Releases and the VS Code Marketplace. The package uses the major and minor version from `package.json` and the workflow run number as its patch version. Marketplace Trusted Publishing authorizes `release.yml` for this repository under the `livdroid` publisher.

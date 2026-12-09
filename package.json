@@ -3,7 +3,12 @@
   "displayName": "Flutter Widget Review",
   "description": "Review Flutter widget design, lifecycle, Dart idioms and performance opportunities.",
   "version": "0.6.0",
-  "publisher": "solid-local",
+  "publisher": "livdroid",
+  "files": [
+    "src/**",
+    "docs/screenshots/*.png",
+    "examples/**"
+  ],
   "engines": {
     "vscode": "^1.85.0"
   },
