@@ -1,0 +1,73 @@
+{
+  "name": "flutter-ui-codex",
+  "displayName": "Widgets Flutter avec Codex",
+  "description": "Qualité des widgets Flutter, cycle de vie, idiomes Dart et pistes de performance à profiler.",
+  "version": "0.4.1",
+  "publisher": "solid-local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "main": "./src/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "python3 scripts/package.py"
+  },
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "flutterUiCodex.results",
+          "name": "Widgets Flutter avec Codex",
+          "contextualTitle": "Widgets Flutter"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "flutterUiCodex.analyze",
+        "title": "Analyser les widgets du fichier",
+        "category": "Widgets Flutter avec Codex",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "flutterUiCodex.analyze",
+          "when": "view == flutterUiCodex.results",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "flutterUiCodex.analyze",
+          "when": "editorLangId == dart || resourceExtname == .dart",
+          "group": "navigation@10"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Widgets Flutter avec Codex",
+      "properties": {
+        "flutterUiCodex.executable": {
+          "type": "string",
+          "default": "codex",
+          "scope": "machine",
+          "description": "Commande Codex dans le PATH ou chemin absolu de l’exécutable (codex.exe sous Windows)."
+        }
+      }
+    }
+  }
+}
