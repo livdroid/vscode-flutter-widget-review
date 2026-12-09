@@ -1,8 +1,8 @@
 {
   "name": "flutter-ui-codex",
-  "displayName": "Flutter Widget Review with Codex",
+  "displayName": "Flutter Widget Review",
   "description": "Review Flutter widget design, lifecycle, Dart idioms and performance opportunities.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "publisher": "solid-local",
   "engines": {
     "vscode": "^1.85.0"
@@ -29,7 +29,7 @@
         {
           "type": "webview",
           "id": "flutterUiCodex.results",
-          "name": "Flutter Widget Review with Codex",
+          "name": "Flutter Widget Review",
           "contextualTitle": "Flutter Widgets"
         }
       ]
@@ -38,8 +38,14 @@
       {
         "command": "flutterUiCodex.analyze",
         "title": "Review Flutter widgets in this file",
-        "category": "Flutter Widget Review with Codex",
+        "category": "Flutter Widget Review",
         "icon": "$(refresh)"
+      },
+      {
+        "command": "flutterUiCodex.selectProvider",
+        "title": "Select review provider",
+        "category": "Flutter Widget Review",
+        "icon": "$(settings-gear)"
       }
     ],
     "menus": {
@@ -48,6 +54,11 @@
           "command": "flutterUiCodex.analyze",
           "when": "view == flutterUiCodex.results",
           "group": "navigation"
+        },
+        {
+          "command": "flutterUiCodex.selectProvider",
+          "when": "view == flutterUiCodex.results",
+          "group": "navigation@20"
         }
       ],
       "editor/context": [
@@ -59,13 +70,29 @@
       ]
     },
     "configuration": {
-      "title": "Flutter Widget Review with Codex",
+      "title": "Flutter Widget Review",
       "properties": {
         "flutterUiCodex.executable": {
           "type": "string",
           "default": "codex",
           "scope": "machine",
           "description": "Codex command on PATH or the absolute path to the executable (codex.exe on Windows)."
+        },
+        "flutterUiCodex.provider": {
+          "type": "string",
+          "enum": [
+            "codex",
+            "claude"
+          ],
+          "default": "codex",
+          "scope": "machine",
+          "description": "CLI used for reviews, fixes and new chats."
+        },
+        "flutterUiCodex.claudeExecutable": {
+          "type": "string",
+          "default": "claude",
+          "scope": "machine",
+          "description": "Command name or absolute path to the Claude Code executable."
         }
       }
     }
