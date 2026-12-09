@@ -1,28 +1,45 @@
-# Flutter widget review for VS Code
+# Flutter Widget Review
 
-Open a Dart file and run **Flutter Widget Review: Review Flutter widgets in this file** from the command palette. You can also use the editor context menu or the review view in the Explorer.
+Review a Dart file for widget composition, rebuilds, resource ownership, layout, spacing and accessibility. Compact-layout warnings include a device scenario. Color contrast is calculated locally for foreground and background colors the review can resolve.
 
-The review checks widget composition, state and rebuilds, repeated work in `build()`, scrolling constraints, painting, resource lifecycle, Dart idioms and accessible interactions.
+## Quick start
 
-- **Small screens.** Cards describe which constraints could overflow, truncate text or hide a control, then suggest an adaptation and a way to reproduce the issue. Scenarios include 320–360 logical pixels of width, short landscape windows, the keyboard and 200% text scaling.
-- **Spacing.** Findings compare padding, insets and gaps between elements with the same role and link the values or tokens behind the difference.
-- **Contrast.** The extension calculates the sRGB ratio for established foreground/background pairs, including Flutter foreground alpha. Unresolved theme colors and backgrounds appear in the summary. [Text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
-- **Performance.** Cards marked ≈ describe a reproducible interaction, the measurement to take in profile mode and a possible optimization if profiling confirms the issue. [Flutter performance guidance](https://docs.flutter.dev/perf/best-practices) · [DevTools Performance view](https://docs.flutter.dev/tools/devtools/performance)
+1. Install VS Code 1.85+ and sign in to Codex CLI or Claude Code on the machine hosting the workspace.
+2. Clone this repository and run `npm run package` (Python 3 required). In VS Code, choose **Extensions: Install from VSIX…** and select the generated file.
+3. Open a trusted workspace. In the review view, use **Select review provider** to choose Codex or Claude Code.
 
-Expand a category to inspect its cards. Select a line to highlight the code or choose **Apply suggested fix** for an undoable edit within a concrete finding’s range. A check marks a category with no detected problem. A question mark indicates missing context or an inapplicable category.
+Open a Dart file and run **Review Flutter widgets in this file**. Click a finding to highlight its lines, use **Ask a question** to discuss it or **Apply suggested fix** to edit the passage. The selected CLI receives the current buffer, including unsaved edits. Performance hypotheses include a scenario to measure in the [Flutter DevTools Performance view](https://docs.flutter.dev/tools/devtools/performance). Reports stay in memory until you quit VS Code. Each new report displays the provider and the model it reported.
 
-## Installation and development
+## Example review
 
-1. Install VS Code 1.85 or newer on the desktop and use a trusted workspace. Install and sign in to Codex CLI or Claude Code on the machine hosting the workspace.
-2. From this repository, run `npm run package` (Python 3 required). In VS Code, choose **Extensions: Install from VSIX…** and select the generated `flutter-ui-codex-0.6.0.vsix`.
-3. If VS Code cannot find Codex, set `flutterUiCodex.executable` to its absolute path. On Windows, point it to `codex.exe` if your launcher is a batch file.
+Open [settings_screen.dart](examples/settings_screen.dart), a deliberately flawed 100-line settings screen, and review it. To run it in a Flutter app, use it as `lib/main.dart`.
 
-Press **F5** in this repository to start an Extension Development Host. Run `npm test` with Node.js 18 or newer to execute the test suite.
+**The toggle overflows a narrow screen.** The label, gap, button and padding need 404 logical pixels. The card highlights the row and suggests stacking the controls when the available width is smaller.
 
-## Review session
+![The small-screen finding highlights the fixed widths in the settings row.](docs/screenshots/compact.png)
 
-The interface and review answers are in English. **Ask a question** opens a chat with the selected provider about the selected finding and keeps follow-up questions in context until you close the chat tab. The last report for each file stays in memory across tab closures and window reloads. Quitting VS Code clears the reports.
+<details>
+<summary>The account label is hard to read</summary>
 
-Use **Select review provider** in the view toolbar or command palette to choose **Codex** (default) or **Claude Code** for this extension. You can also change `flutterUiCodex.provider` in Settings. Set `flutterUiCodex.claudeExecutable` if Claude Code is outside PATH. Start `claude` in a terminal and use `/login` if prompted.
+The 14-pixel gray text on white has a measured contrast ratio of 2.84:1, below the 4.5:1 threshold for ordinary text.
 
-The selected CLI receives the review source. Requests run in a temporary directory with structured output. Codex uses a read-only sandbox and Claude Code runs with built-in tools, hooks and session persistence disabled. The extension applies proposed edits through VS Code. Existing reports retain their original provider and model when the selection changes. The model line displays the identifier or identifiers reported by the CLI. If the CLI omits the model, the panel says so. Each new chat uses the selected provider throughout its conversation. [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference)
+![Color contrast card displaying foreground, background and the calculated ratio.](docs/screenshots/contrast.png)
+
+</details>
+
+<details>
+<summary>Peer labels start at different positions</summary>
+
+Account uses a 16-pixel horizontal inset and Language uses 5. The card links the padding that shifts otherwise equivalent labels.
+
+![Padding and margin finding comparing two settings labels.](docs/screenshots/spacing.png)
+
+</details>
+
+## Token usage
+
+Across three initial Codex reviews of the same 100-line example file, the mean was **15,975 tokens per review**. The CLI reported an average of 14,915 input tokens (including 8,363 cached) and 1,060 output tokens. These measurements cover the initial review only. Model, cache reuse and findings affect usage. Claude Code was not benchmarked.
+
+## Development
+
+Press **F5** to launch the extension in a development window. Run `npm test` with Node.js 18+ to run its tests.
