@@ -10,11 +10,15 @@ Review a Dart file for widget composition, rebuilds, resource ownership, layout,
 
 ## Quick start
 
-1. Install VS Code 1.85+ and sign in to Codex CLI or Claude Code on the machine hosting the workspace.
+1. For GitHub Copilot, use VS Code 1.90+ with Copilot enabled and sign in to GitHub. For Codex or Claude Code, use VS Code 1.85+ and sign in to the corresponding CLI on the machine hosting the workspace.
 2. Download the VSIX above. In VS Code, run **Extensions: Install from VSIX…** and select the downloaded file.
-3. Open a trusted workspace. In the review view, use **Select review provider** to choose Codex or Claude Code.
+3. Open a trusted workspace. In the review view, use **Select review provider** to choose Codex, Claude Code or GitHub Copilot.
 
-Open a Dart file and run **Review Flutter widgets in this file**. Click a finding to highlight its lines, use **Ask a question** to discuss it or **Apply suggested fix** to edit the passage. The selected CLI receives the current buffer, including unsaved edits. Performance hypotheses include a scenario to measure in the [Flutter DevTools Performance view](https://docs.flutter.dev/tools/devtools/performance). Reports stay in memory until you quit VS Code. Each new report displays the provider and the model it reported.
+Open a Dart file and run **Review Flutter widgets in this file**. Click a finding to highlight its lines, use **Ask a question** to discuss it or **Apply suggested fix** to edit the passage. The selected provider receives the current buffer, including unsaved edits. Performance hypotheses include a scenario to measure in the [Flutter DevTools Performance view](https://docs.flutter.dev/tools/devtools/performance). Reports stay in memory until you quit VS Code.
+
+GitHub Copilot uses the first Copilot model available to this extension in VS Code. Allow model access when prompted. The report displays the model ID used.
+
+Choose **Switch provider** inside an open chat or **Select review provider** in the review view. The next request uses the new provider. In a chat, it receives the finding and conversation so far. A reply already in progress finishes with its original provider unless you choose **Cancel reply**.
 
 ## Example review
 
@@ -44,7 +48,7 @@ Account uses a 16-pixel horizontal inset and Language uses 5. The card links the
 
 ## Token usage
 
-Across three initial Codex reviews of the same 100-line example file, the mean was **15,975 tokens per review**. The CLI reported an average of 14,915 input tokens (including 8,363 cached) and 1,060 output tokens. These measurements cover the initial review only. Model, cache reuse and findings affect usage. Claude Code was not benchmarked.
+Across three initial Codex reviews of the same 100-line example file, the mean was **15,975 tokens per review**. The CLI reported an average of 14,915 input tokens (including 8,363 cached) and 1,060 output tokens. These measurements cover the initial review only. Model, cache reuse and findings affect usage. Usage with Claude Code and GitHub Copilot has not been measured.
 
 ## Development
 
