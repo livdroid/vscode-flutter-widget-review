@@ -53,6 +53,12 @@
         "title": "Select review provider",
         "category": "Flutter Widget Review",
         "icon": "$(settings-gear)"
+      },
+      {
+        "command": "flutterUiCodex.selectModel",
+        "title": "Select review model",
+        "category": "Flutter Widget Review",
+        "icon": "$(symbol-parameter)"
       }
     ],
     "menus": {
@@ -66,6 +72,11 @@
           "command": "flutterUiCodex.selectProvider",
           "when": "view == flutterUiCodex.results",
           "group": "navigation@20"
+        },
+        {
+          "command": "flutterUiCodex.selectModel",
+          "when": "view == flutterUiCodex.results",
+          "group": "navigation@21"
         }
       ],
       "editor/context": [
@@ -101,6 +112,24 @@
           "default": "claude",
           "scope": "machine",
           "description": "Command name or absolute path to the Claude Code executable."
+        },
+        "flutterUiCodex.codexModel": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Model selected for Codex. Leave empty to use the provider default."
+        },
+        "flutterUiCodex.claudeModel": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Model selected for Claude Code. Leave empty to use the provider default."
+        },
+        "flutterUiCodex.copilotModel": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Model selected for GitHub Copilot. Leave empty to use the provider default."
         }
       }
     }
